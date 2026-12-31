@@ -598,7 +598,7 @@ body.theme-dark .callout.callout:is([data-callout="note"], [data-callout="abstra
   body.theme-dark .callout.callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]).is-collapsible > .callout-title:hover {
     background: var(--nl-head);
   }
-body.theme-dark }
+}
 .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) > .callout-title .callout-fold {
   order: -1;
   padding: 0;
