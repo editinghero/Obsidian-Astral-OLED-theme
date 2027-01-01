@@ -672,25 +672,11 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] .inte
   }
 }
 
-/* Keep note panes from creating horizontal scroll (fixes Android banner panning) */
-:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"],
-:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content {
-  max-width: 100%;
-  overflow-x: clip;
-}
-:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] :is(
-  .markdown-reading-view,
-  .markdown-preview-view,
-  .markdown-source-view,
-  .cm-editor,
-  .cm-scroller
-) {
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-/* Full-bleed banner: span the whole note pane edge-to-edge with no rounding */
-body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content {
+/* Full-bleed banner: span the whole note pane edge-to-edge with no rounding.
+   Desktop uses container query units; mobile uses the same margin-based
+   full-bleed math Obsidian uses for Bases embeds, so no overflow clipping or
+   scroll-container overrides are needed (those blocked vertical scrolling). */
+body:is(.theme-dark, .theme-light):not(.is-mobile) .workspace-leaf-content[data-type="markdown"] > .view-content {
   container-type: inline-size;
 }
 body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
@@ -699,6 +685,14 @@ body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"]
   max-width: 100cqi;
   margin-left: calc(50% - 50cqi);
   margin-right: 0;
+  margin-bottom: -36px;
+  border-radius: 0;
+}
+body:is(.theme-dark, .theme-light).is-mobile .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
+  width: calc(100% + var(--file-margins-x, 24px) * 2);
+  max-width: none;
+  margin-left: calc(-1 * var(--file-margins-x, 24px));
+  margin-right: calc(-1 * var(--file-margins-x, 24px));
   margin-bottom: -36px;
   border-radius: 0;
 }
