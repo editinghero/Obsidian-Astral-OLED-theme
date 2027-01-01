@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Package rounded theme variant
+        run: |
+          mkdir -p "dist/Astral OLED Rounded"
+          cp rounded/manifest.json rounded/theme.css "dist/Astral OLED Rounded/"
+          cd dist && zip -r ../rounded-banner-variant.zip "Astral OLED Rounded"
       - name: Create release for the manifest version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -23,5 +28,5 @@ jobs:
             echo "Release $VERSION already exists, skipping."
             exit 0
           fi
-          gh release create "$VERSION" manifest.json theme.css \
+          gh release create "$VERSION" manifest.json theme.css Theme-Preview.md rounded-banner-variant.zip \
             --target "$GITHUB_SHA" --title "$VERSION" --generate-notes

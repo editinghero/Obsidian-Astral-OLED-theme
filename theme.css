@@ -470,15 +470,38 @@ body.theme-dark .callout.callout:is([data-callout="banner"], [data-callout="page
   margin: 0;
 }
 
-/* > [!banner] */
+/* > [!banner] — Notion-style cover that fades into the content below */
 body.theme-dark .callout.callout[data-callout="banner"] {
+  --banner-height: 210px;
+  --banner-fade: 60%;
   margin: 0 0 8px 0;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
 }
 body.theme-dark .callout.callout[data-callout="banner"] > .callout-content {
+  position: relative;
   overflow: hidden;
+}
+/* Smooth linear black fade over the lower part of the cover */
+body.theme-dark .callout.callout[data-callout="banner"] > .callout-content::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: var(--banner-fade);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.2) 20%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.6) 60%,
+    rgba(0, 0, 0, 0.8) 80%,
+    #000 100%
+  );
+  pointer-events: none;
 }
 body.theme-dark .callout.callout[data-callout="banner"] p {
   line-height: 0;
@@ -486,49 +509,182 @@ body.theme-dark .callout.callout[data-callout="banner"] p {
 body.theme-dark .callout.callout[data-callout="banner"] img,
 body.theme-dark .callout.callout[data-callout="banner"] .internal-embed img {
   width: 100%;
-  height: 190px;
+  height: var(--banner-height);
+  border-radius: 12px 12px 0 0;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 @media screen and (max-width: 768px) {
-  body.theme-dark .callout.callout[data-callout="banner"] img,
-  body.theme-dark .callout.callout[data-callout="banner"] .internal-embed img {
-    height: 155px;
+  body.theme-dark .callout.callout[data-callout="banner"] {
+    --banner-height: 175px;
   }
+}
+
+/* Full-bleed banner: span the whole note pane edge-to-edge with no rounding */
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content:has(.callout[data-callout="banner"]) {
+  container-type: inline-size;
+}
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]),
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) {
+  width: 100cqi;
+  max-width: none;
+  margin-left: calc(50% - 50cqi);
+  margin-right: 0;
+}
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) > .callout,
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) .callout[data-callout="banner"],
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) img,
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) img {
+  border-radius: 0;
+}
+
+/* Mobile banner height */
+@media screen and (max-width: 768px) {
+  body.theme-dark.is-mobile .workspace-leaf-content[data-type="markdown"]:has(.callout[data-callout="banner"]) .callout.callout[data-callout="banner"] {
+    --banner-height: 200px;
+  }
+}
+
+/* Pull the first title/heading after a banner up into the faded edge */
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + :is(
+  div:has(> :is(h1, h2, h3, h4, h5, h6)),
+  h1, h2, h3, h4, h5, h6
+) {
+  position: relative;
+  z-index: 2;
+  margin-top: -44px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + :is(
+  div:has(> :is(h1, h2, h3, h4, h5, h6)),
+  h1, h2, h3, h4, h5, h6
+) > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+/* Title after a banner + page icon: icon overlaps the cover, title sits at its base */
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + :is(
+  div:has(> .callout[data-callout="page-icon"]):not(.callout),
+  .callout[data-callout="page-icon"]
+) + :is(
+  div:has(> :is(h1, h2, h3, h4, h5, h6)),
+  h1, h2, h3, h4, h5, h6
+) {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + :is(
+  div:has(> .callout[data-callout="page-icon"]):not(.callout),
+  .callout[data-callout="page-icon"]
+) + :is(
+  div:has(> :is(h1, h2, h3, h4, h5, h6)),
+  h1, h2, h3, h4, h5, h6
+) > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line.HyperMD-header,
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line.HyperMD-header {
+  margin-top: -44px;
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+  margin-top: -68px;
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) + .cm-line.HyperMD-header,
+body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
 /* > [!page-icon] */
 body.theme-dark .callout.callout[data-callout="page-icon"] {
-  margin: 4px 0 4px 0;
+  margin: 4px 0 6px 0;
   width: fit-content;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   overflow: visible;
 }
 body.theme-dark .callout.callout[data-callout="page-icon"].no-banner {
-  margin: 6px 0 4px 0;
+  margin: 6px 0 6px 0;
 }
 body.theme-dark .callout.callout[data-callout="page-icon"] > .callout-content {
-  font-size: 46px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: fit-content;
+  font-size: var(--h1-size, 1.802em);
+  line-height: 1.25;
+  overflow: visible;
 }
 body.theme-dark .callout.callout[data-callout="page-icon"] p {
-  line-height: 1;
+  line-height: 1.25;
+  overflow: visible;
 }
 body.theme-dark .callout.callout[data-callout="page-icon"] img,
 body.theme-dark .callout.callout[data-callout="page-icon"] .internal-embed img {
-  width: 60px;
-  height: 60px;
-  max-width: 60px;
-  max-height: 60px;
+  width: 1em;
+  height: 1em;
+  max-width: 1em;
+  max-height: 1em;
+  object-fit: contain;
+  box-sizing: border-box;
+  border-radius: 12px;
   background: var(--background-primary);
   padding: 3px;
   border: 2px solid var(--background-primary);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
 }
 
-body.theme-dark .el-blockquote:has(> .callout[data-callout="banner"]) + .el-blockquote > .callout[data-callout="page-icon"],
-body.theme-dark .callout.callout[data-callout="banner"] + .callout[data-callout="page-icon"],
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-embed-block .callout[data-callout="page-icon"] {
-  margin: -42px 0 4px 14px;
+/* Page icon right after a banner overlaps the cover instead of pushing it down */
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + :is(
+  div:has(> .callout[data-callout="page-icon"]):not(.callout),
+  .callout[data-callout="page-icon"]
+) {
+  position: relative;
+  z-index: 3;
+  margin-top: -82px;
+}
+body.theme-dark .markdown-preview-view :is(
+  div:has(> .callout[data-callout="banner"]):not(.callout),
+  .callout[data-callout="banner"]
+) + div:has(> .callout[data-callout="page-icon"]):not(.callout) > .callout[data-callout="page-icon"] {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+body.theme-dark .markdown-preview-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"] {
+  margin-bottom: 0;
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-embed-block:has(.callout[data-callout="page-icon"]),
+body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-embed-block:has(.callout[data-callout="page-icon"]) {
+  position: relative;
+  z-index: 3;
+  margin-top: -82px;
+}
+body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) .callout[data-callout="page-icon"] {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ─── 2. Database Header & Rows: [!head] + [!note] / [!abstract] / [!summary] / [!tldr] ── */
