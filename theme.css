@@ -673,10 +673,10 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] .inte
 }
 
 /* Full-bleed banner: span the whole note pane edge-to-edge with no rounding.
-   Desktop uses container query units; mobile uses the same margin-based
-   full-bleed math Obsidian uses for Bases embeds, so no overflow clipping or
-   scroll-container overrides are needed (those blocked vertical scrolling). */
-body:is(.theme-dark, .theme-light):not(.is-mobile) .workspace-leaf-content[data-type="markdown"] > .view-content {
+   The banner itself is capped to the pane width (max-width + border-box) so it
+   cannot cause horizontal panning, without touching Obsidian's scroll
+   containers — no overflow-x overrides on scroll areas. */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content {
   container-type: inline-size;
 }
 body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
@@ -685,14 +685,6 @@ body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"]
   max-width: 100cqi;
   margin-left: calc(50% - 50cqi);
   margin-right: 0;
-  margin-bottom: -36px;
-  border-radius: 0;
-}
-body:is(.theme-dark, .theme-light).is-mobile .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
-  width: calc(100% + var(--file-margins-x, 24px) * 2);
-  max-width: none;
-  margin-left: calc(-1 * var(--file-margins-x, 24px));
-  margin-right: calc(-1 * var(--file-margins-x, 24px));
   margin-bottom: -36px;
   border-radius: 0;
 }
