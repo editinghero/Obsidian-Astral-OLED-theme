@@ -639,7 +639,7 @@ body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout="banner"], 
 /* > [!banner] — Notion-style cover that fades into the content below */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] {
   --banner-height: 210px;
-  --banner-fade: 60%;
+  --banner-fade: 50%;
   margin: 0 0 8px 0;
   border-radius: 12px;
   overflow: hidden;
@@ -661,8 +661,8 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] > .ca
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    color-mix(in srgb, var(--background-primary) 20%, transparent) 20%,
-    color-mix(in srgb, var(--background-primary) 40%, transparent) 40%,
+    color-mix(in srgb, var(--background-primary) 25%, transparent) 20%,
+    color-mix(in srgb, var(--background-primary) 45%, transparent) 40%,
     color-mix(in srgb, var(--background-primary) 60%, transparent) 60%,
     color-mix(in srgb, var(--background-primary) 80%, transparent) 80%,
     var(--background-primary) 100%
@@ -734,16 +734,12 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="page-icon"] {
   z-index: 3;
   overflow: visible;
 }
-body:is(.theme-dark, .theme-light) .callout.callout[data-callout="page-icon"].no-banner {
-  margin: 6px 0 6px 0;
+body:is(.theme-dark, .theme-light) .markdown-preview-view:has(.callout[data-callout="banner"]) .callout.callout[data-callout="page-icon"]:not(.no-banner),
+body:is(.theme-dark, .theme-light) .markdown-source-view:has(.callout[data-callout="banner"]) .callout.callout[data-callout="page-icon"]:not(.no-banner) {
+  margin: -75px 0 7px -3px;
 }
-body:is(.theme-dark, .theme-light) .markdown-preview-view .el-div + .el-div > .callout[data-callout="page-icon"]:not(.no-banner),
-body:is(.theme-dark, .theme-light) .markdown-preview-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"]:not(.no-banner),
-body:is(.theme-dark, .theme-light) .markdown-source-view .cm-embed-block + .cm-embed-block .callout[data-callout="page-icon"]:not(.no-banner),
-body:is(.theme-dark, .theme-light) .markdown-source-view .cm-embed-block + .cm-line + .cm-embed-block .callout[data-callout="page-icon"]:not(.no-banner),
-body:is(.theme-dark, .theme-light) .markdown-source-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"]:not(.no-banner) {
-  margin: -74px 0 0 0;
-}
+
+
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout="page-icon"] > .callout-content {
   display: flex;
   align-items: center;
@@ -1476,6 +1472,8 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] {
   position: fixed;
   inset: 0;
   z-index: -1;
+  mix-blend-mode: normal;
+  isolation: isolate;
   margin: 0;
   padding: 0;
   border: none;
@@ -1496,29 +1494,50 @@ body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"]
   position: relative;
 }
 body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) > .callout-content p {
+  position: absolute;
+  inset: 0;
   margin: 0;
+  width: 100%;
+  height: 100%;
   line-height: 0;
+}
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) .internal-embed {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) img,
 body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) .internal-embed img {
+  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: cover;
+  object-position: center;
   border-radius: 0;
   margin: 0;
 }
-/* [!bgfit] — the ENTIRE image is always visible; if its shape doesn't match
-   the page, the leftover area shows the page color (by design) */
+/* [!bgcover] — keeps the exact aspect ratio and covers the whole page without
+   distortion, cropping only the overflowing edges */
+/* [!bgfit] — keeps the exact aspect ratio and shows the ENTIRE image centered;
+   if its shape doesn't match the page, the leftover area shows the page color */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] img,
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] .internal-embed img {
   object-fit: contain;
 }
-/* [!bgfill] — zoom, don't stretch: fill the whole page without distortion,
-   cropping in slightly closer than [!bgcover] for a zoomed-in look */
+/* [!bgfill] — responsive fill without forced extra zoom: keeps the exact aspect
+   ratio and scales up only as much as needed to fill the whole layout */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] img,
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] .internal-embed img {
   object-fit: cover;
-  transform: scale(1.2);
+  transform: none;
 }
 
 /* Readability veil over the image — theme-aware (black in dark, light in light)
@@ -1527,6 +1546,7 @@ body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"]
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: color-mix(in srgb, var(--background-primary) var(--astral-bg-scrim), transparent);
   pointer-events: none;
 }

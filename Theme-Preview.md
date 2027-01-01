@@ -147,3 +147,34 @@ Expanded lavender folders feature subtle indent guides and rounded pill highligh
 > Tinted with Obsidian's default callout color.
 
 *Obsidian Bases tables and embeds reuse the same rounded card styling shown in the tables above.*
+
+---
+
+## 7. Page Backgrounds
+
+### Background Image Callouts
+
+Place one of these at the top of a note to add a fixed image behind your text (with an automatic readability veil of **55%** in dark mode and **80%** in light mode):
+
+```markdown
+> [!bgcover]
+> ![[my-wallpaper.jpg]]
+```
+
+- `[!bgcover]` — Keeps exact aspect ratio and fills the whole page, cropping edges only if needed.
+- `[!bgfill]` — Keeps exact aspect ratio and responsively scales only as needed to fill the layout.
+- `[!bgfit]` — Keeps exact aspect ratio and shows the entire image centered inside the page.
+- Optional veil strength: add `-0` through `-95` in steps of 5 (for example, `[!bgcover-30]`).
+
+### Background Color Tints
+
+Add a `cssclasses` line in frontmatter to tint the whole page:
+
+```yaml
+---
+cssclasses: [bg-lavender]
+---
+```
+
+- **Colors:** `bg-rose`, `bg-coral`, `bg-sage`, `bg-berry`, `bg-lavender`, `bg-periwinkle`, `bg-apricot`, `bg-frost`
+- **Strengths:** default (`bg-lavender`), `-soft`, `-deep`, `-pure`
