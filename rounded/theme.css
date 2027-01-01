@@ -2,8 +2,8 @@
    Astral Oled — Pastel Nord AMOLED Theme (Dark + Light)
    ───────────────────────────────────────────────────────────────────────────
    • Dark mode: pure AMOLED canvas (#000000) with cool Nord slate surfaces
-   • Light mode: Obsidian's default light surfaces, with only accent and font
-     colors themed (darker pastel hues for readable contrast on light)
+   • Light mode: Obsidian's default light surfaces with the same pastel accent
+     and font colors as dark mode; flat (no shadows) with frosted pop-ups
    • Serenity teal-green (#8fbcbb) reserved strictly for accent elements
    • Warm pastel heading scale with pastel green H3 contrast:
        Inline Title : #f4f1f4 (Soft Ivory White)
@@ -97,11 +97,15 @@
 
   /* Theme-aware helper tokens (overridden for default light surfaces) */
   --astral-title-color: #f4f1f4;
-  --astral-heading-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-  --astral-icon-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  --astral-heading-shadow: none;
+  --astral-icon-shadow: none;
   --astral-overlay-bg: rgba(14, 17, 22, 0.82);
   --astral-overlay-border: rgba(255, 255, 255, 0.08);
-  --astral-overlay-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  --astral-overlay-shadow: none;
+
+  /* Flat UI — no drop shadows */
+  --shadow-s: none;
+  --shadow-l: none;
 
   /* Obsidian core extended palette */
   --color-red: var(--rose-red);
@@ -280,32 +284,32 @@
    Astral OLED Light — Obsidian default light surfaces
    ───────────────────────────────────────────────────────────────────────────
    Backgrounds, surfaces and UI chrome intentionally stay on Obsidian's
-   default light variables. Only accent and font colors are overridden here,
-   using darker versions of the pastel palette so they stay readable on light.
+   default light variables. Accent and font colors match dark mode exactly.
+   Shadows are disabled; pop-up surfaces keep the frosted blur.
    ═══════════════════════════════════════════════════════════════════════════ */
 .theme-light {
-  /* Palette — darker pastel hues for contrast on white / light surfaces */
-  --frost0: #2f7f7f;              /* Serenity accent teal-green (accent ONLY) */
-  --frost0-rgb: 47, 127, 127;
-  --frost1: #2b7a8c;
-  --frost1-rgb: 43, 122, 140;
-  --frost2: #3f66a0;
-  --frost2-rgb: 63, 102, 160;
+  /* Same pastel Nord palette as dark mode — only surfaces stay light */
+  --frost0: #8fbcbb;              /* Serenity accent teal-green (accent ONLY) */
+  --frost0-rgb: 143, 188, 187;
+  --frost1: #88c0d0;
+  --frost1-rgb: 136, 192, 208;
+  --frost2: #81a1c1;
+  --frost2-rgb: 129, 161, 193;
 
-  --rose-red: #c43d52;            /* H1 */
-  --rose-red-rgb: 196, 61, 82;
-  --coral: #b84f32;               /* H2 / Bold-Italic */
-  --coral-rgb: 184, 79, 50;
-  --apricot: #9c611a;             /* Bold */
-  --apricot-rgb: 156, 97, 26;
-  --berry: #b1468a;               /* H4 / Italic */
-  --berry-rgb: 177, 70, 138;
-  --lavender: #7d52ad;            /* H5 */
-  --lavender-rgb: 125, 82, 173;
-  --periwinkle: #5c58b8;          /* H6 */
-  --periwinkle-rgb: 92, 88, 184;
-  --sage: #4f7a3a;                /* H3 */
-  --sage-rgb: 79, 122, 58;
+  --rose-red: #ea8b96;            /* H1 */
+  --rose-red-rgb: 234, 139, 150;
+  --coral: #f0a084;               /* H2 / Bold-Italic */
+  --coral-rgb: 240, 160, 132;
+  --apricot: #f2c58d;             /* Bold */
+  --apricot-rgb: 242, 197, 141;
+  --berry: #e5a0c4;               /* H4 / Italic */
+  --berry-rgb: 229, 160, 196;
+  --lavender: #c9a0dc;            /* H5 */
+  --lavender-rgb: 201, 160, 220;
+  --periwinkle: #a9a4e0;          /* H6 */
+  --periwinkle-rgb: 169, 164, 224;
+  --sage: #a3be8c;                /* H3 */
+  --sage-rgb: 163, 190, 140;
 
   /* Layout helper tokens (derived from Obsidian's default light text color) */
   --nl-line: color-mix(in srgb, var(--text-normal) 12%, transparent);
@@ -315,47 +319,47 @@
   --nl-callout-color: 148, 163, 184;
   --callout-bg-opacity: 0.07;
 
-  /* Accents (no background palette overrides) */
+  /* Accents — identical to dark mode */
   --primary-accent: var(--frost0);
   --secondary-accent: var(--frost1);
   --color-accent: var(--primary-accent);
   --interactive-accent: var(--primary-accent);
-  --interactive-accent-hover: #246666;
+  --interactive-accent-hover: #7aaeae;
   --text-accent: var(--frost0);
-  --text-accent-hover: #246666;
-  --text-on-accent: #ffffff;
+  --text-accent-hover: var(--frost1);
+  --text-on-accent: #000000;
 
   /* Selection, highlights, tags, checkboxes, blockquotes */
-  --selection-background: rgba(125, 82, 173, 0.18);
+  --selection-background: rgba(201, 160, 220, 0.24);
   --text-selection: var(--selection-background);
-  --text-highlight-bg: rgba(242, 197, 141, 0.38);
+  --text-highlight-bg: rgba(242, 197, 141, 0.24);
   --text-error: var(--h1-color);
-  --text-error-hover: #a82f42;
+  --text-error-hover: #f2a4ae;
   --tag-color: var(--frost0);
-  --tag-background: rgba(47, 127, 127, 0.10);
-  --blockquote-color: var(--text-muted);
+  --tag-background: rgba(143, 188, 187, 0.12);
+  --blockquote-color: var(--color-base-70);
   --blockquote-border-color: var(--lavender);
   --blockquote-border-thickness: 3px;
   --checkbox-color: var(--frost0);
-  --checkbox-marker-color: #ffffff;
+  --checkbox-marker-color: #000000;
   --list-marker-color: var(--berry);
   --list-marker-color-hover: var(--rose-red);
   --collapse-icon-color-collapsed: var(--frost0);
 
-  /* Typography */
+  /* Typography — identical pastel font colors to dark mode */
   --inline-title-color: var(--text-normal);
   --inline-title-weight: 700;
-  --bold-color: #9c611a;
+  --bold-color: #f2c58d;
   --bold-weight: 700;
-  --italic-color: #b1468a;
-  --bold-italic-color: #b84f32;
+  --italic-color: #e5a0c4;
+  --bold-italic-color: #f0a084;
 
-  --h1-color: #c43d52;
-  --h2-color: #b84f32;
-  --h3-color: #4f7a3a;
-  --h4-color: #b1468a;
-  --h5-color: #7d52ad;
-  --h6-color: #5c58b8;
+  --h1-color: #ea8b96;
+  --h2-color: #f0a084;
+  --h3-color: #a3be8c;
+  --h4-color: #e5a0c4;
+  --h5-color: #c9a0dc;
+  --h6-color: #a9a4e0;
 
   --h1-weight: 700;
   --h2-weight: 650;
@@ -365,33 +369,55 @@
   --h6-weight: 600;
 
   /* Links */
-  --link-color: #2b7a8c;
-  --link-color-hover: #7d52ad;
-  --link-external-color: #3f66a0;
-  --link-external-color-hover: #2b7a8c;
-  --link-unresolved-color: #5c58b8;
+  --link-color: #88c0d0;
+  --link-color-hover: #c9a0dc;
+  --link-external-color: #81a1c1;
+  --link-external-color-hover: #88c0d0;
+  --link-unresolved-color: #a9a4e0;
 
-  /* Code syntax */
-  --code-inline-color: #b1468a;
-  --code-comment: #6b7280;
-  --code-punctuation: #57606a;
-  --code-keyword: #7d52ad;
-  --code-function: #2b7a8c;
-  --code-important: #9c611a;
-  --code-operator: #b1468a;
-  --code-property: #5c58b8;
-  --code-string: #4f7a3a;
-  --code-tag: #c43d52;
-  --code-value: #b84f32;
+  /* Code syntax — identical to dark mode */
+  --code-inline-color: #e5a0c4;
+  --code-comment: #5c6678;
+  --code-punctuation: #8993a6;
+  --code-keyword: #c9a0dc;
+  --code-function: #88c0d0;
+  --code-important: #f2c58d;
+  --code-operator: #e5a0c4;
+  --code-property: #a9a4e0;
+  --code-string: #a3be8c;
+  --code-tag: #ea8b96;
+  --code-value: #f0a084;
 
-  /* Theme-aware helper tokens */
+  /* Obsidian core extended palette (same mapping as dark) */
+  --color-red: var(--rose-red);
+  --color-red-rgb: var(--rose-red-rgb);
+  --color-orange: var(--coral);
+  --color-orange-rgb: var(--coral-rgb);
+  --color-yellow: var(--apricot);
+  --color-yellow-rgb: var(--apricot-rgb);
+  --color-green: var(--sage);
+  --color-green-rgb: var(--sage-rgb);
+  --color-cyan: var(--frost0);
+  --color-cyan-rgb: var(--frost0-rgb);
+  --color-blue: var(--frost1);
+  --color-blue-rgb: var(--frost1-rgb);
+  --color-purple: var(--lavender);
+  --color-purple-rgb: var(--lavender-rgb);
+  --color-pink: var(--berry);
+  --color-pink-rgb: var(--berry-rgb);
+
+  /* Theme-aware helper tokens — flat, no shadows, frosted blur kept */
   --astral-title-color: var(--text-normal);
-  --astral-heading-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  --astral-icon-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-  --astral-overlay-bg: var(--background-primary);
+  --astral-heading-shadow: none;
+  --astral-icon-shadow: none;
+  --astral-overlay-bg: color-mix(in srgb, var(--background-primary) 82%, transparent);
   --astral-overlay-border: var(--background-modifier-border);
-  --astral-overlay-shadow: var(--shadow-s, 0 10px 28px rgba(0, 0, 0, 0.16));
+  --astral-overlay-shadow: none;
   --divider-color-hover: var(--frost0);
+
+  /* Flat UI — no drop shadows */
+  --shadow-s: none;
+  --shadow-l: none;
 }
 
 /* ─── Base Canvas ─────────────────────────────────────────────────────────── */
@@ -1400,6 +1426,18 @@ body:is(.theme-dark, .theme-light) :is(
   background-color: rgba(0, 0, 0, 0.55);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+/* Phone menus are bottom sheets — keep them attached to the bottom edge */
+body:is(.theme-dark, .theme-light).is-phone .menu,
+body:is(.theme-dark, .theme-light).is-mobile:not(.is-tablet) .menu {
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+}
+
+/* No shadows on mobile navigation chrome */
+body:is(.theme-dark, .theme-light).is-mobile :is(.mobile-navbar, .mobile-toolbar) {
+  box-shadow: none;
 }
 
 /* Desktop sizing refinement (keeps identical pill look, color, chevron & dash) */

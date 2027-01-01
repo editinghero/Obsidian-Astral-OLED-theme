@@ -1,6 +1,6 @@
 # Astral Oled
 
-**Astral Oled** is a true-black AMOLED dark theme for Obsidian featuring pastel Nord typography, pure-black toggle-styled sidebar folders, lightweight frosted pop-ups, and built-in Notion-style layout callouts — requiring no plugins or external CSS snippets. It also supports Obsidian's light mode: backgrounds, surfaces and UI chrome stay on Obsidian's default light colors, while only the theme's accent and font colors change.
+**Astral Oled** is a true-black AMOLED dark theme for Obsidian featuring pastel Nord typography, pure-black toggle-styled sidebar folders, lightweight frosted pop-ups, and built-in Notion-style layout callouts — requiring no plugins or external CSS snippets. It also supports Obsidian's light mode: backgrounds, surfaces and UI chrome stay on Obsidian's default light colors, while accent and font colors stay identical to the dark theme — flat, with no shadows and frosted pop-ups.
 
 ## Showcase
 
@@ -27,7 +27,7 @@
 ## Features
 
 - **Pure AMOLED base:** `#000000` primary canvas and sidebar for maximum OLED contrast and zero visual haze.
-- **Light mode:** in Obsidian's Light base color scheme, backgrounds, surfaces and chrome use Obsidian's default light colors; only the accent and (darker, readable) font/syntax colors are themed.
+- **Light mode:** in Obsidian's Light base color scheme, backgrounds, surfaces and chrome use Obsidian's default light colors while accent, heading, link and syntax colors are identical to the dark theme. Shadows are disabled and pop-ups keep their frosted blur.
 - **Pastel typography:** Soft ivory inline titles, distinct pastel headings (rose red H1, coral H2, sage green H3, berry pink H4, lavender H5, periwinkle H6), warm gold bold text, and a clean H6 → H5 gradient divider (`---`).
 - **Rounded sidebar & frosted overlays:** folder headers with subtle indent guides clearly distinguish folders from files. Lightweight blur applies only to floating menus, prompts, tooltips, and modals.
 - **Built-in Notion-style components:**
@@ -43,7 +43,7 @@
 
 1. **Default full-bleed banner:** copy this theme folder into your vault's `.obsidian/themes/Astral OLED/` folder (it must contain `manifest.json` and `theme.css`).
 2. **Rounded banner variant (built in, no snippet):** download `rounded-banner-variant.zip` from the release and extract it into your vault's `.obsidian/themes/` folder. It creates an **Astral OLED Rounded** theme folder containing its own `manifest.json` and a standalone `theme.css` with the rounded banner already integrated. (From a git clone, copy the `rounded/` folder to `.obsidian/themes/Astral OLED Rounded/`.)
-3. Open **Settings → Appearance → Themes** and select **Astral Oled** (full-bleed) or **Astral OLED Rounded** (rounded card banner). The theme follows Obsidian's base color scheme: **Dark** gives the pure-black AMOLED look, and **Light** uses Obsidian's default light surfaces with themed accent and font colors.
+3. Open **Settings → Appearance → Themes** and select **Astral Oled** (full-bleed) or **Astral OLED Rounded** (rounded card banner). The theme follows Obsidian's base color scheme: **Dark** gives the pure-black AMOLED look, and **Light** uses Obsidian's default light surfaces with the same accent and font colors as dark mode.
 4. To get the Notion-style banner shown in the preview, turn off **Show inline title** in **Settings → Appearance** (or **Settings → Editor → Display → Inline title** on some versions). Place `[!banner]` at the very top of the note and follow it with a `# Heading` so the title overlaps the faded edge — add `[!page-icon]` between them if you also want an icon overlapping the banner. The release also includes `Theme-Preview.md` so you can open it in Obsidian to check every feature.
 
 ## Credits
