@@ -1507,13 +1507,18 @@ body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"]
   border-radius: 0;
   margin: 0;
 }
+/* [!bgfit] — the ENTIRE image is always visible; if its shape doesn't match
+   the page, the leftover area shows the page color (by design) */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] img,
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] .internal-embed img {
   object-fit: contain;
 }
+/* [!bgfill] — zoom, don't stretch: fill the whole page without distortion,
+   cropping in slightly closer than [!bgcover] for a zoomed-in look */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] img,
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] .internal-embed img {
-  object-fit: fill;
+  object-fit: cover;
+  transform: scale(1.2);
 }
 
 /* Readability veil over the image — theme-aware (black in dark, light in light)

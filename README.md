@@ -57,10 +57,12 @@ Put one of these callouts at the very top of a note, with any image inside (a va
 | Callout | What it does |
 |---|---|
 | `[!bgcover]` | Fills the whole page and crops the edges — best for photos |
-| `[!bgfit]` | Shows the whole image, leaving empty bands above and below |
-| `[!bgfill]` | Stretches the image to fill (distorts photos — only for exact-fit wallpapers) |
+| `[!bgfit]` | Shows the **entire image** — empty bands appear if the image is a different shape than the page |
+| `[!bgfill]` | **Zooms** the image to fill the whole page — no stretching, no empty bands, just cropped in slightly closer than `cover` |
 
 The image sits behind all the text and stays still while you scroll. A soft veil is placed over it automatically so the text stays readable — **55%** in dark mode and **80%** in light mode.
+
+**Which one to pick?** `cover` and `fill` always fill the whole page (portrait photos on a phone look great with both). `fit` never crops, so use it when seeing the whole image matters more than covering the page.
 
 #### Choosing the veil strength
 
