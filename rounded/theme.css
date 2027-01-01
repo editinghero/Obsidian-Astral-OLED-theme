@@ -1,11 +1,4 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Astral OLED — Rounded Banner variant (standalone theme)
-   ───────────────────────────────────────────────────────────────────────────
-   Same as the default theme, with the rounded-card banner integrated.
-   No CSS snippet is required.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* ═══════════════════════════════════════════════════════════════════════════
    Astral Oled v1.5.2 — Pastel Nord AMOLED Theme
    ───────────────────────────────────────────────────────────────────────────
    • Pure AMOLED canvas (#000000) with cool Nord slate surfaces
@@ -518,8 +511,6 @@ body.theme-dark .callout.callout[data-callout="banner"] .internal-embed img {
   width: 100%;
   height: var(--banner-height);
   border-radius: 12px 12px 0 0;
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 @media screen and (max-width: 768px) {
   body.theme-dark .callout.callout[data-callout="banner"] {
@@ -528,97 +519,40 @@ body.theme-dark .callout.callout[data-callout="banner"] .internal-embed img {
 }
 
 /* Full-bleed banner: span the whole note pane edge-to-edge with no rounding */
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content:has(.callout[data-callout="banner"]) {
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content {
   container-type: inline-size;
 }
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]),
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) {
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
   width: 100cqi;
   max-width: none;
   margin-left: calc(50% - 50cqi);
   margin-right: 0;
+  margin-bottom: -36px;
+  border-radius: 0;
 }
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) > .callout,
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) .callout[data-callout="banner"],
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) img,
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) img {
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] img {
   border-radius: 0;
 }
 
 /* Mobile banner height */
 @media screen and (max-width: 768px) {
-  body.theme-dark.is-mobile .workspace-leaf-content[data-type="markdown"]:has(.callout[data-callout="banner"]) .callout.callout[data-callout="banner"] {
+  body.theme-dark.is-mobile .callout.callout[data-callout="banner"] {
     --banner-height: 200px;
   }
 }
 
-/* Pull the first title/heading after a banner up into the faded edge */
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) {
-  position: relative;
-  z-index: 2;
-  margin-top: -44px;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) > :is(h1, h2, h3, h4, h5, h6) {
-  margin-top: 0;
-}
-/* Title after a banner + page icon: icon overlaps the cover, title sits at its base */
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> .callout[data-callout="page-icon"]):not(.callout),
-  .callout[data-callout="page-icon"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) {
-  position: relative;
-  z-index: 2;
-  margin-top: 0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> .callout[data-callout="page-icon"]):not(.callout),
-  .callout[data-callout="page-icon"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) > :is(h1, h2, h3, h4, h5, h6) {
-  margin-top: 0;
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line.HyperMD-header,
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+/* Title / heading overlap over the faded banner edge */
+body.theme-dark .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
   position: relative;
   z-index: 2;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line.HyperMD-header {
-  margin-top: -44px;
+body.theme-dark .markdown-preview-view .el-div + :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
 }
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
-  margin-top: -68px;
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) + .cm-line.HyperMD-header,
-body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
+body.theme-dark .cm-s-obsidian .HyperMD-header {
   position: relative;
   z-index: 2;
-  margin-top: 0;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
 
@@ -632,6 +566,13 @@ body.theme-dark .callout.callout[data-callout="page-icon"] {
 }
 body.theme-dark .callout.callout[data-callout="page-icon"].no-banner {
   margin: 6px 0 6px 0;
+}
+body.theme-dark .markdown-preview-view .el-div + .el-div > .callout[data-callout="page-icon"]:not(.no-banner),
+body.theme-dark .markdown-preview-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"]:not(.no-banner),
+body.theme-dark .markdown-source-view .cm-embed-block + .cm-embed-block .callout[data-callout="page-icon"]:not(.no-banner),
+body.theme-dark .markdown-source-view .cm-embed-block + .cm-line + .cm-embed-block .callout[data-callout="page-icon"]:not(.no-banner),
+body.theme-dark .markdown-source-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"]:not(.no-banner) {
+  margin: -74px 0 0 0;
 }
 body.theme-dark .callout.callout[data-callout="page-icon"] > .callout-content {
   display: flex;
@@ -659,39 +600,6 @@ body.theme-dark .callout.callout[data-callout="page-icon"] .internal-embed img {
   padding: 3px;
   border: 2px solid var(--background-primary);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-}
-
-/* Page icon right after a banner overlaps the cover instead of pushing it down */
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> .callout[data-callout="page-icon"]):not(.callout),
-  .callout[data-callout="page-icon"]
-) {
-  position: relative;
-  z-index: 3;
-  margin-top: -82px;
-}
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + div:has(> .callout[data-callout="page-icon"]):not(.callout) > .callout[data-callout="page-icon"] {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-body.theme-dark .markdown-preview-view .callout[data-callout="banner"] + .callout[data-callout="page-icon"] {
-  margin-bottom: 0;
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-embed-block:has(.callout[data-callout="page-icon"]),
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-embed-block:has(.callout[data-callout="page-icon"]) {
-  position: relative;
-  z-index: 3;
-  margin-top: -82px;
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="page-icon"]) .callout[data-callout="page-icon"] {
-  margin-top: 0;
-  margin-bottom: 0;
 }
 
 /* ─── 2. Database Header & Rows: [!head] + [!note] / [!abstract] / [!summary] / [!tldr] ── */
@@ -821,16 +729,15 @@ body.theme-dark .callout.callout[data-callout="head"] p {
 }
 
 /* Join adjacent [!head] + row callouts into one seamless table */
-body.theme-dark div:has(> .callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"])):has(+ div > .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"])) > .callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]),
-body.theme-dark .callout.callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]):has(+ .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"])) {
+body.theme-dark .markdown-preview-view .el-div > .callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
   margin-bottom: 0;
-  border-bottom: none;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
 }
-body.theme-dark div:has(> .callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"])) + div > .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]),
-body.theme-dark .callout.callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) + .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
+body.theme-dark .markdown-preview-view .el-div + .el-div > .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]),
+body.theme-dark .markdown-preview-view .callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) + .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]),
+body.theme-dark .markdown-source-view .cm-embed-block + .cm-embed-block .callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]),
+body.theme-dark .markdown-source-view .callout.callout:is([data-callout="head"], [data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) + .callout.callout:is([data-callout="note"], [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) {
   margin-top: 0;
+  border-top: none;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
@@ -1023,7 +930,6 @@ body.theme-dark .bases-table-container {
   border: 1px solid var(--nl-line);
   border-radius: 12px;
   overflow: hidden;
-  clip-path: inset(0 round 12px);
   box-shadow: none;
 }
 .workspace-leaf-content[data-type=bases] {
@@ -1359,23 +1265,16 @@ body.theme-dark :is(
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* Keep the banner inside the readable content column instead of full-bleed */
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]),
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) {
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
   width: auto !important;
   max-width: 100% !important;
   margin-top: 0 !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-}
-
-/* Restore the rounded card corners */
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) > .callout,
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) .callout[data-callout="banner"] {
+  margin-bottom: -40px !important;
   border-radius: 12px !important;
 }
-
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer > div:has(> .callout[data-callout="banner"]) img,
-body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block:has(.callout[data-callout="banner"]) img {
+body.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] img {
   border-radius: 12px 12px 0 0 !important;
 }
 
@@ -1390,39 +1289,4 @@ body.theme-dark .callout.callout[data-callout="banner"] {
     --banner-height: 180px !important;
     --banner-fade: 60% !important;
   }
-}
-
-/* Make sure the title overlaps the rounded cover as well */
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) {
-  position: relative;
-  z-index: 2;
-  margin-top: -48px !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-body.theme-dark .markdown-preview-view :is(
-  div:has(> .callout[data-callout="banner"]):not(.callout),
-  .callout[data-callout="banner"]
-) + :is(
-  div:has(> :is(h1, h2, h3, h4, h5, h6)),
-  h1, h2, h3, h4, h5, h6
-) > :is(h1, h2, h3, h4, h5, h6) {
-  margin-top: 0 !important;
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line.HyperMD-header {
-  position: relative;
-  z-index: 2;
-  margin-top: -48px !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-body.theme-dark .cm-embed-block:has(.callout[data-callout="banner"]) + .cm-line:has(> br:only-child) + .cm-line.HyperMD-header {
-  position: relative;
-  z-index: 2;
-  margin-top: -72px !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
 }
