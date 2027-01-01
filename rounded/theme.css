@@ -103,6 +103,12 @@
   --astral-overlay-border: rgba(255, 255, 255, 0.08);
   --astral-overlay-shadow: none;
 
+  /* Page background defaults (dark): image veil + color tint strengths */
+  --astral-bg-scrim: 55%;
+  --astral-tint-soft: 8%;
+  --astral-tint-default: 15%;
+  --astral-tint-deep: 30%;
+
   /* Flat UI — no drop shadows */
   --shadow-s: none;
   --shadow-l: none;
@@ -414,6 +420,12 @@
   --astral-overlay-border: var(--background-modifier-border);
   --astral-overlay-shadow: none;
   --divider-color-hover: var(--frost0);
+
+  /* Page background defaults (light): image veil + color tint strengths */
+  --astral-bg-scrim: 80%;
+  --astral-tint-soft: 4%;
+  --astral-tint-default: 8%;
+  --astral-tint-deep: 18%;
 
   /* Flat UI — no drop shadows */
   --shadow-s: none;
@@ -1443,6 +1455,137 @@ body:is(.theme-dark, .theme-light).is-mobile :is(.mobile-navbar, .mobile-toolbar
     font-size: 0.93em;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   10. Page Backgrounds — image callouts & cssclass color tints
+   ───────────────────────────────────────────────────────────────────────────
+   Image  : > [!bgcover] / [!bgfit] / [!bgfill]  (+ optional veil: -0 … -95)
+   Color  : frontmatter  cssclasses: [bg-<color>]  (+ -soft / -deep / -pure)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Note surfaces become transparent so the fixed background layer shows through.
+   The pane keeps its color because the app canvas behind is the same variable. */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content :is(.markdown-preview-view, .cm-scroller) {
+  background-color: transparent;
+}
+
+/* The bg callout becomes a pane-sized, non-scrolling layer behind all content */
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgcover"],
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"],
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) > .callout-title {
+  display: none;
+}
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) > .callout-content {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) > .callout-content p {
+  margin: 0;
+  line-height: 0;
+}
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) img,
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) .internal-embed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+}
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] img,
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfit"] .internal-embed img {
+  object-fit: contain;
+}
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] img,
+body:is(.theme-dark, .theme-light) .callout.callout[data-callout^="bgfill"] .internal-embed img {
+  object-fit: fill;
+}
+
+/* Readability veil over the image — theme-aware (black in dark, light in light)
+   Strength: var(--astral-bg-scrim) — override per callout with a -N suffix */
+body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"]) > .callout-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--background-primary) var(--astral-bg-scrim), transparent);
+  pointer-events: none;
+}
+
+/* Per-callout veil strength: [!bgcover-0] … [!bgcover-95] in steps of 5 */
+.callout[data-callout$="-0"] { --astral-bg-scrim: 0%; }
+.callout[data-callout$="-5"] { --astral-bg-scrim: 5%; }
+.callout[data-callout$="-10"] { --astral-bg-scrim: 10%; }
+.callout[data-callout$="-15"] { --astral-bg-scrim: 15%; }
+.callout[data-callout$="-20"] { --astral-bg-scrim: 20%; }
+.callout[data-callout$="-25"] { --astral-bg-scrim: 25%; }
+.callout[data-callout$="-30"] { --astral-bg-scrim: 30%; }
+.callout[data-callout$="-35"] { --astral-bg-scrim: 35%; }
+.callout[data-callout$="-40"] { --astral-bg-scrim: 40%; }
+.callout[data-callout$="-45"] { --astral-bg-scrim: 45%; }
+.callout[data-callout$="-50"] { --astral-bg-scrim: 50%; }
+.callout[data-callout$="-55"] { --astral-bg-scrim: 55%; }
+.callout[data-callout$="-60"] { --astral-bg-scrim: 60%; }
+.callout[data-callout$="-65"] { --astral-bg-scrim: 65%; }
+.callout[data-callout$="-70"] { --astral-bg-scrim: 70%; }
+.callout[data-callout$="-75"] { --astral-bg-scrim: 75%; }
+.callout[data-callout$="-80"] { --astral-bg-scrim: 80%; }
+.callout[data-callout$="-85"] { --astral-bg-scrim: 85%; }
+.callout[data-callout$="-90"] { --astral-bg-scrim: 90%; }
+.callout[data-callout$="-95"] { --astral-bg-scrim: 95%; }
+
+/* Page background colors via frontmatter cssclasses — tints of the theme palette.
+   Default tint: 15% into black (dark) / 8% into light surface (light).
+   Variants: -soft (half), -deep (double), -pure (the exact palette color). */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-rose { background-color: color-mix(in srgb, var(--rose-red) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-coral { background-color: color-mix(in srgb, var(--coral) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-sage { background-color: color-mix(in srgb, var(--sage) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-berry { background-color: color-mix(in srgb, var(--berry) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-lavender { background-color: color-mix(in srgb, var(--lavender) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-periwinkle { background-color: color-mix(in srgb, var(--periwinkle) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-apricot { background-color: color-mix(in srgb, var(--apricot) var(--astral-tint-default), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-frost { background-color: color-mix(in srgb, var(--frost0) var(--astral-tint-default), var(--background-primary)); }
+
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-rose-soft { background-color: color-mix(in srgb, var(--rose-red) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-coral-soft { background-color: color-mix(in srgb, var(--coral) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-sage-soft { background-color: color-mix(in srgb, var(--sage) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-berry-soft { background-color: color-mix(in srgb, var(--berry) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-lavender-soft { background-color: color-mix(in srgb, var(--lavender) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-periwinkle-soft { background-color: color-mix(in srgb, var(--periwinkle) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-apricot-soft { background-color: color-mix(in srgb, var(--apricot) var(--astral-tint-soft), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-frost-soft { background-color: color-mix(in srgb, var(--frost0) var(--astral-tint-soft), var(--background-primary)); }
+
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-rose-deep { background-color: color-mix(in srgb, var(--rose-red) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-coral-deep { background-color: color-mix(in srgb, var(--coral) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-sage-deep { background-color: color-mix(in srgb, var(--sage) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-berry-deep { background-color: color-mix(in srgb, var(--berry) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-lavender-deep { background-color: color-mix(in srgb, var(--lavender) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-periwinkle-deep { background-color: color-mix(in srgb, var(--periwinkle) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-apricot-deep { background-color: color-mix(in srgb, var(--apricot) var(--astral-tint-deep), var(--background-primary)); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-frost-deep { background-color: color-mix(in srgb, var(--frost0) var(--astral-tint-deep), var(--background-primary)); }
+
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-rose-pure { background-color: var(--rose-red); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-coral-pure { background-color: var(--coral); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-sage-pure { background-color: var(--sage); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-berry-pure { background-color: var(--berry); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-lavender-pure { background-color: var(--lavender); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-periwinkle-pure { background-color: var(--periwinkle); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-apricot-pure { background-color: var(--apricot); }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content :is(.markdown-preview-view, .markdown-source-view, .markdown-edit-view).bg-frost-pure { background-color: var(--frost0); }
 /* ═══════════════════════════════════════════════════════════════════════════
    Rounded Banner Variant (integrated)
    ═══════════════════════════════════════════════════════════════════════════ */
