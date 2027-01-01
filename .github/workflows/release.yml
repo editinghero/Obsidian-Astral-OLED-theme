@@ -3,7 +3,6 @@ name: Release theme
 on:
   push:
     branches: [main]
-    paths: [manifest.json, .github/workflows/release.yml]
   workflow_dispatch:
 
 permissions:
@@ -11,22 +10,48 @@ permissions:
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Auto-increment version if already released
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BASE=$(jq -r .version manifest.json)
+          IFS=. read -r MAJOR MINOR PATCH <<< "$BASE"
+          VERSION="$BASE"
+          while gh release view "$VERSION" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1; do
+            PATCH=$((PATCH + 1))
+            VERSION="$MAJOR.$MINOR.$PATCH"
+          done
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Using version $VERSION (manifest had $BASE)"
+      - name: Bump manifest versions
+        if: steps.version.outputs.version != steps.version.outputs.base
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          for f in manifest.json rounded/manifest.json; do
+            jq --arg v "$VERSION" '.version = $v' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json rounded/manifest.json
+          git commit -m "Bump version to $VERSION [skip ci]"
+          git push
       - name: Package rounded theme variant
         run: |
           mkdir -p "dist/Astral OLED Rounded"
           cp rounded/manifest.json rounded/theme.css "dist/Astral OLED Rounded/"
           cd dist && zip -r ../rounded-banner-variant.zip "Astral OLED Rounded"
-      - name: Create release for the manifest version
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          VERSION=$(jq -r .version manifest.json)
-          if gh release view "$VERSION" >/dev/null 2>&1; then
-            echo "Release $VERSION already exists, skipping."
-            exit 0
-          fi
           gh release create "$VERSION" manifest.json theme.css Theme-Preview.md rounded-banner-variant.zip \
-            --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+            --target "$(git rev-parse HEAD)" --title "$VERSION" --generate-notes
