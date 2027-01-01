@@ -636,15 +636,28 @@ body:is(.theme-dark, .theme-light) .callout.callout:is([data-callout="banner"], 
   margin: 0;
 }
 
+
 /* > [!banner] — Notion-style cover that fades into the content below */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] {
   --banner-height: 210px;
-  --banner-fade: 50%;
+  --banner-fade: 45%;
   margin: 0 0 8px 0;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: none;
 }
+
+// see a last code i have added some color mix for the bg vile
+
+body.theme-dark :is(.markdown-preview-view, .markdown-source-view):not([class*="bg-"]):has(.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"])) .callout.callout[data-callout="banner"] {
+  mix-blend-mode: screen;
+}
+
+body.theme-light :is(.markdown-preview-view, .markdown-source-view):not([class*="bg-"]):has(.callout:is([data-callout^="bgcover"], [data-callout^="bgfit"], [data-callout^="bgfill"])) .callout.callout[data-callout="banner"] {
+  mix-blend-mode: darken;
+}
+
+
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] > .callout-content {
   position: relative;
   overflow: hidden;
@@ -656,14 +669,14 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] > .ca
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1;
+  z-index: 2;
   height: var(--banner-fade);
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    color-mix(in srgb, var(--background-primary) 25%, transparent) 20%,
-    color-mix(in srgb, var(--background-primary) 45%, transparent) 40%,
-    color-mix(in srgb, var(--background-primary) 60%, transparent) 60%,
+    color-mix(in srgb, var(--background-primary) 20%, transparent) 20%,
+    color-mix(in srgb, var(--background-primary) 40%, transparent) 35%,
+    color-mix(in srgb, var(--background-primary) 70%, transparent) 70%,
     color-mix(in srgb, var(--background-primary) 80%, transparent) 80%,
     var(--background-primary) 100%
   );
@@ -725,6 +738,7 @@ body:is(.theme-dark, .theme-light) .cm-s-obsidian .HyperMD-header {
   z-index: 2;
   text-shadow: var(--astral-heading-shadow);
 }
+
 /* > [!page-icon] */
 body:is(.theme-dark, .theme-light) .callout.callout[data-callout="page-icon"] {
   margin: 4px 0 6px 0;
@@ -735,7 +749,7 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="page-icon"] {
 }
 body:is(.theme-dark, .theme-light) .markdown-preview-view:has(.callout[data-callout="banner"]) .callout.callout[data-callout="page-icon"]:not(.no-banner),
 body:is(.theme-dark, .theme-light) .markdown-source-view:has(.callout[data-callout="banner"]) .callout.callout[data-callout="page-icon"]:not(.no-banner) {
-  margin: -75px 0 7px 0px;
+  margin: -75px 0 7px -3px;
 }
 
 
