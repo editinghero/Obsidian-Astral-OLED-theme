@@ -673,17 +673,17 @@ body:is(.theme-dark, .theme-light) .callout.callout[data-callout="banner"] .inte
 }
 
 /* Full-bleed banner: span the whole note pane edge-to-edge with no rounding.
-   The banner itself is capped to the pane width (max-width + border-box) so it
-   cannot cause horizontal panning, without touching Obsidian's scroll
-   containers — no overflow-x overrides on scroll areas. */
+   Ends at the inner edge of the note scroller's scrollbar gutter
+   (scrollbar-gutter: stable reserves ~5px on Android) so the banner stays
+   edge-to-edge but cannot push the pane horizontally by that sliver. */
 body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content {
   container-type: inline-size;
 }
 body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content .callout.callout[data-callout="banner"] {
   box-sizing: border-box;
-  width: 100cqi;
-  max-width: 100cqi;
-  margin-left: calc(50% - 50cqi);
+  width: calc(100cqi - var(--scrollbar-width, 0px));
+  max-width: calc(100cqi - var(--scrollbar-width, 0px));
+  margin-left: calc(50% - 50cqi + var(--scrollbar-width, 0px) / 2);
   margin-right: 0;
   margin-bottom: -36px;
   border-radius: 0;
