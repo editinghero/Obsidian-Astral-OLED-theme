@@ -38,40 +38,60 @@
   - `[!tags]` / `[!tag]` — Pastel pill tag cards
   - `[!toggle]-` / `[!toggle]+` — Minimal chevron toggle lists
   - `[!bgcover]` / `[!bgfit]` / `[!bgfill]` — Whole-page background image callouts with an automatic readability veil
-  - `bg-*` cssclasses — Whole-page background colors, tinted from the theme's pastel palette
+  - Page background colors — tint the whole page with the theme's palette using one frontmatter line
   - `<details>` / `<summary>` blocks and rounded card tables for Markdown and Obsidian Bases
 
 ## Page Backgrounds
 
-The theme can turn the whole note into a cover page, using either an image or a color tint. All of it is pure CSS — no plugins, no snippets.
+Turn any note into a cover page with a full-page background — an image behind the text, or a page-wide color tint. No plugins or snippets needed.
 
 ### Background image
 
-Put one of these callouts at the top of a note with an image inside (vault embed or remote URL both work):
+Put one of these callouts at the very top of a note, with any image inside (a vault image or a web link both work):
 
 ```markdown
 > [!bgcover]
-> ![Any image](https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80)
-```
-
-- `[!bgcover]` — fills the pane and crops the edges (recommended for photos)
-- `[!bgfit]` — shows the whole image, leaving bands above/below
-- `[!bgfill]` — stretches to fill (distorts photos; use only for matching wallpapers)
-
-The image sits behind all the text and never scrolls. A **readability veil** is placed over it automatically — black at **55%** in dark mode and white at **80%** in light mode — so pastel headings and body text stay readable over any photo.
-
-**Control the veil strength** by adding a percentage to the callout name (steps of 5, from `-0` to `-95`):
-
-```markdown
-> [!bgcover-30]
 > ![[my-wallpaper.jpg]]
 ```
 
-`-30` = 30% veil (image-forward), `-90` = 90% veil (text-first), `-0` = no veil at all.
+| Callout | What it does |
+|---|---|
+| `[!bgcover]` | Fills the whole page and crops the edges — best for photos |
+| `[!bgfit]` | Shows the whole image, leaving empty bands above and below |
+| `[!bgfill]` | Stretches the image to fill (distorts photos — only for exact-fit wallpapers) |
+
+The image sits behind all the text and stays still while you scroll. A soft veil is placed over it automatically so the text stays readable — **55%** in dark mode and **80%** in light mode.
+
+#### Choosing the veil strength
+
+Add a number to the callout name to control how strong the veil is — from `-0` (raw image) to `-95` (almost no image), in steps of 5. It works with all three callouts: `[!bgcover-30]`, `[!bgfit-30]`, `[!bgfill-30]`.
+
+| Callout | Veil | Look |
+|---|---|---|
+| `[!bgcover-0]` | 0% | Raw image, no veil |
+| `[!bgcover-5]` | 5% | Nearly raw image |
+| `[!bgcover-10]` | 10% | Very image-forward |
+| `[!bgcover-15]` | 15% | Image-forward |
+| `[!bgcover-20]` | 20% | Image-forward |
+| `[!bgcover-25]` | 25% | Lightly dimmed |
+| `[!bgcover-30]` | 30% | Lightly dimmed |
+| `[!bgcover-35]` | 35% | Balanced |
+| `[!bgcover-40]` | 40% | Balanced |
+| `[!bgcover-45]` | 45% | Balanced |
+| `[!bgcover-50]` | 50% | Text-safe |
+| `[!bgcover-55]` | 55% | Text-safe — **dark mode default** |
+| `[!bgcover-60]` | 60% | Text-safe |
+| `[!bgcover-65]` | 65% | Text-first |
+| `[!bgcover-70]` | 70% | Text-first |
+| `[!bgcover-75]` | 75% | Text-first |
+| `[!bgcover-80]` | 80% | Faint texture — **light mode default** |
+| `[!bgcover-85]` | 85% | Faint texture |
+| `[!bgcover-90]` | 90% | Barely visible image |
+| `[!bgcover-95]` | 95% | Almost no image, just a hint |
 
 ### Background color
 
-Obsidian's built-in `cssclasses` frontmatter sets a page background color, mixed from the theme's own pastel palette:
+Color the whole page with the theme's own palette. Add a `cssclasses` line to the note's properties (frontmatter):
 
 ```yaml
 ---
@@ -79,25 +99,24 @@ cssclasses: [bg-lavender]
 ---
 ```
 
-Colors: `bg-rose`, `bg-coral`, `bg-sage`, `bg-berry`, `bg-lavender`, `bg-periwinkle`, `bg-apricot`, `bg-frost`
+**Colors:** `bg-rose`, `bg-coral`, `bg-sage`, `bg-berry`, `bg-lavender`, `bg-periwinkle`, `bg-apricot`, `bg-frost`
 
-Each color comes in four strengths:
+**Strengths** — each color comes in four levels:
 
-| Class suffix | Dark mode mix | Light mode mix | Look |
+| Line to write | Dark mode | Light mode | Look |
 |---|---|---|---|
-| *(default)* `bg-lavender` | 15% into black | 8% into light | subtle tinted canvas |
-| `bg-lavender-soft` | 8% | 4% | barely-there hint |
-| `bg-lavender-deep` | 30% | 18% | clearly colored |
-| `bg-lavender-pure` | 100% | 100% | the exact pastel color |
+| `cssclasses: [bg-lavender]` | 15% mix | 8% mix | Subtle tinted page — the default |
+| `cssclasses: [bg-lavender-soft]` | 8% mix | 4% mix | A barely-there hint of color |
+| `cssclasses: [bg-lavender-deep]` | 30% mix | 18% mix | Clearly colored page |
+| `cssclasses: [bg-lavender-pure]` | 100% | 100% | The exact pastel color |
 
-Tints keep every heading readable: the background is a *shadow* of the palette color, while headings keep their full-strength pastel. The `-pure` variant is the raw color — best combined with banners or when you want maximum color.
+Just swap `lavender` for any color above, e.g. `cssclasses: [bg-frost-deep]`. The tinted pages keep every heading readable; with `-pure`, prefer adding a `[!banner]` for contrast.
 
-### Notes & tips
+### Tips
 
-- The image callouts compose with `[!banner]`, `[!page-icon]` and color classes (`bg-cover` image + `bgfit` letterbox bands show your tint color).
-- A `[!bgcover]` without an image still applies the veil — a quick way to dim the whole page.
-- Put the background callout at the top level of a note; a transcluded note carries its background into the note that embeds it.
-- On desktop, hover previews of background notes show the background too.
+- Backgrounds compose with `[!banner]` and `[!page-icon]` — banner on top of the page background.
+- A `[!bgcover]` with no image still dims the page — a quick way to darken everything.
+- Put the background callout at the top level of a note; a note you transclude carries its background into the note that embeds it.
 
 ## Installation
 
